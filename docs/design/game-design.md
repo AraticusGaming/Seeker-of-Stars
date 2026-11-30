@@ -41,6 +41,7 @@ A 2D pixel-art action survival RPG built in Godot. Troy and Allie, two teenagers
 
 ## The ship's mission
 
+- The ship is the ***Seekin Soru***. (The game is *Seeker of Stars*; the ship has its own name.)
 - A **peacekeeping / first-contact mission**: the ship was on its way to establish relations with a friendly alien species on their home planet.
 - On the way, it was ambushed by a hostile alien species. A peace mission ending in a massacre is the central irony of the story.
 - That gives the game **two alien species:**
@@ -214,7 +215,7 @@ Star Clock · Day/Hour Scheduler · Events & Blackouts · Two-Character Control 
 
 ## Open questions
 
-- Names: the ship, the friendly species and their planet, the hostile species.
+- Names: the friendly species and their planet, the hostile species.
 - Where is "home," and how far is it?
 - The 3–4 endings: what exactly is each one?
 - Why did the hostile species attack a peace mission? Were they trying to stop the first contact?
