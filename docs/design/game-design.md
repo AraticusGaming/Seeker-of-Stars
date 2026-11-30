@@ -54,6 +54,13 @@ A 2D pixel-art action survival RPG built in Godot. Troy and Allie, two teenagers
 - They **took Allie's parents because of their command access**: the bridge and the command systems they need to send that signal.
 - Once her parents are gone, **Allie becomes their next key to the bridge.** She's a target, not just a survivor.
 
+## The war (why a peace mission was attacked)
+
+- The two alien species are **at war with each other**. The humans didn't know: as a first contact, they never understood why the friendly species wanted an alliance so badly.
+- The hostile species attacked the *Seekin Soru* to **stop the treaty**, because an alliance between the humans and their enemy would leave them much worse off.
+- **Hidden truth:** the "friendly" species is really **using the humans** to recruit an ally for their war. The main story never confirms this. If the kids are rescued or make it home, it doesn't matter to their story.
+- *Proposed:* scatter a few hints (crew logs, recovered Ship AI fragments) for players who dig, and keep it as a possible sequel hook.
+
 ## The comms dilemma (major story choice)
 
 A scarce part (or set of parts) can go one of two ways:
@@ -218,5 +225,4 @@ Star Clock · Day/Hour Scheduler · Events & Blackouts · Two-Character Control 
 - Names: the friendly species and their planet, the hostile species.
 - Where is "home," and how far is it?
 - The 3–4 endings: what exactly is each one?
-- Why did the hostile species attack a peace mission? Were they trying to stop the first contact?
 - Can the kids ever talk to the stranded aliens, or are they purely hostile? (Earlier idea: one non-hostile outcast.)
