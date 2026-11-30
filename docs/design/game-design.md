@@ -1,0 +1,177 @@
+# Seeker of Stars — Game Design Document
+
+*Living document. Last updated: November 30, 2026 (brainstorm session 1).*
+
+## Premise
+
+A 2D pixel-art action survival RPG built in Godot. Troy and Allie, two teenagers, are trapped aboard a derelict research/colony vessel after an alien attack. The ship is being pulled into a nearby star. Their goal is to restore the ship, keep each other alive, and get home.
+
+## Rating and tone
+
+- **Mature.** Gore and violence are intended. It's a horror-survival story with a heart: think *Dead Space* meets *The Last of Us*.
+- Persistent blood decals and corpses (stored in section state), gore-heavy death animations for aliens and humans, stylized pixel gore.
+- Optional gore toggle in settings (helps with streamers and storefronts).
+- The protagonists start as minors. Their relationship stays age-appropriate; anything intimate stays off-screen and only after both are 18.
+
+---
+
+## Characters
+
+### Troy (17 at start)
+- From the **engineering deck**. His parents were power core engineers.
+- **Strengths:** power grid routing, reactor and mechanical repairs, knows the engineering maintenance shafts and crawlways, heavier tools and heavier melee.
+- **Arc:** rebuilding the thing that killed his parents. Every reactor repair is grief work.
+
+### Allie (16 at start)
+- From the **command deck**. Her parents were biochemistry professionals.
+- **Strengths:** grow bay and food production, medicine and treating injuries, chemistry as a weapon (acids, toxins, flash compounds), alien biology research, command-deck biometric clearance, hacking, first contact with the Ship AI.
+- **Arc:** losing her parents slowly, but getting the goodbye Troy never had.
+
+### Dynamic
+- Class friction at the start: engineering vs. command. Troy sees command kids as soft; Allie sees engineering kids as reckless. Both are partly right.
+- Troy keeps the **ship** alive; Allie keeps **them** alive. Neither can finish alone.
+- Over roughly two years, they grow from kids into adults: a coming-of-age story built into the clock.
+
+### The parents (truth, revealed over time)
+- **Troy's parents:** dead. Killed instantly in the power core explosion that disabled the ship. No goodbye. The game should make Troy walk through the place they died.
+- **Allie's parents:** captured by the aliens and taken to the nest. They don't survive, but they get a final conversation with Allie at the end. That conversation should give her something that changes the rest of the game (research findings, why they were taken, an alien weakness).
+- Most of the ship's population is dead.
+
+---
+
+## Story: opening sequence
+
+**How they survived:** when the attack began, the ship went into lockdown, sealing the kids in their habitation rooms. The core rupture sent a shockwave through the ship that knocked them unconscious.
+
+1. **Troy prologue (playable).** Troy works his way through the wrecked ship. Teaches movement, sneaking and the fact that aliens are far stronger than him. It ends in failure: an alien catches him, knocks him out and drags him away.
+2. **Allie wakes up.** Bruise on her head, locked in her quarters. Hacking tutorial to open her door. The ship is in very bad shape.
+3. **The console.** Allie reaches a ship console and spots the aliens dragging an unknown boy. She recognizes the location.
+4. **The blast door.** She forces a blast door shut, **crushing the alien** dragging Troy. This costs a significant amount of power, so the game starts in a power deficit.
+5. **The consequence.** The sealed door also locks both kids out of most of the ship. That gives a safe starting zone and the first major goal: reopening the ship, knowing every door you open lets the aliens back in.
+
+The game's two halves are introduced through the two characters: muscle (Troy) and brains (Allie).
+
+---
+
+## Core systems
+
+### Star clock
+- Day-based. About **730 days** to impact at the start (target range 700–912).
+- The number moves: thruster burns and stabilizer repairs buy days; hull damage and failed burns cost days.
+
+### Day and hour scheduler
+- **Morning briefing:** ship status, countdown, the kids' condition, overnight events.
+- **Hour budget:** about 14–16 waking hours per kid. Tasks cost hours (scavenging, repairs, crafting, puzzles).
+- **Multi-day projects:** e.g. "Rebuild coolant pump: 6 days × 4 hrs." Random events can interrupt them.
+- **Night phase:** sleep, recovery, event rolls.
+- While exploring, time passes in real time (about 1 real second = 1 game minute) and pauses in menus.
+
+### Events and blackouts
+- Small, medium and catastrophic random events.
+- **Blackouts:** injuries or events can knock a kid out for days or weeks. The world keeps going: vitals drop, the clock advances, systems degrade, aliens spread. If only one kid is down, the player controls the other one solo.
+
+### Two-character control
+- Swap between Troy and Allie at any time, including mid-fight.
+- The kid you're not controlling uses companion AI: follow, wait, hold position or switch, fight.
+- Some puzzles need both kids.
+
+### Combat (real-time, top-down, Zelda-like)
+- Desperate, not heroic. These are kids.
+- Improvised weapons: wrench, plasma cutter, arc welder, flare gun, Allie's chemical compounds.
+- Environmental kills: venting rooms, electrifying floor plates, slamming blast doors (each costs power).
+- A stamina bar for dodging and heavy swings.
+- Fights cost supplies, so avoiding a fight, stealth and venting are real options.
+
+### Aliens (ecology)
+- They attacked the ship, which is why it's derelict. Some were left stranded aboard.
+- They have their own goals: survive, nest, maybe take the ship.
+- **Darkness is their territory:** they nest in unpowered sections. Powering a deck drives them out or exposes them. Power routing is also a combat decision.
+- **The population grows over time.** A nest you ignore early becomes a breeding colony later.
+
+### Ship AI (ally)
+A damaged AI rebuilt in tiers. Each tier costs ongoing power plus rare components that compete with every other need.
+
+1. **Barely awake:** text terminal, basic status.
+2. **Deck mapping:** layouts of powered sections, finds hidden rooms.
+3. **Sensor net:** tracks alien movement and nest growth.
+4. **Prediction:** warns about failures and events in advance.
+5. **Navigation:** calculates thruster burns that buy days on the star clock.
+
+Its damaged memory holds the attack logs. Restoring it reveals the story, including where the aliens took Allie's parents.
+
+### Resources and scarcity
+| Resource | How it works |
+|---|---|
+| **Power** | Ongoing capacity routed between systems, not stockpiled |
+| **Scrap** | Common; crafting and basic repairs |
+| **Rare components** | Few, finite, wanted by everything; the hard decisions |
+| **Food / water** | Daily drain, offset by the grow bay |
+| **Medical** | Scarce; heal now or save for worse |
+
+**Design rule:** there's never enough to fix everything. Every playthrough ends with sections the player abandoned.
+
+### Power grid
+- Subsystems: life support, lighting, doors, lifts, fabricator, grow bay, sensors, comms, Ship AI, engines/thrusters.
+- Limited capacity. Routing is a puzzle with consequences (powering one thing darkens another, and darkness invites aliens).
+
+### Vitals
+- Per kid: oxygen, temperature, food, water, fatigue, lasting injuries.
+- Environmental hazards: hull breaches/vacuum, fires, radiation, zero-G sections, rising heat on the star-facing side.
+
+### Food production
+- Ration packs won't last two years. A hydroponics/grow bay is needed: seeds, water reclamation, light (power), real-time grow cycles.
+
+### Crafting and salvage
+- Scrap and components feed workbench recipes: repair parts, tools that open new areas, weapons, medicine (Allie).
+
+### Morale (proposed)
+- Clues, small wins and moments together raise it; finding the dead, empty quarters and hard stretches lower it.
+- Low morale reduces stamina and working hours and can cause arguments between the kids.
+
+### Progression and aging
+- Skills, unlocks and learned schematics. The kids go from clumsy to competent.
+- They age visibly over two years: sprite updates at milestones, with birthdays tied to story beats.
+
+### Puzzles
+- Circuit/power routing, pressure and airlock sequencing, terminal hacking, two-person puzzles.
+
+### Narrative delivery
+- Crew logs, personal effects, empty bunks, last messages. The environment carries the grief.
+- Troy's father's repair notes and Allie's mother's research data are scattered through the ship as both story and tools.
+- Dialogue between the kids reflects their relationship and morale.
+
+---
+
+## The ship
+
+- **6–8 decks** stacked vertically, connected by lifts (need power), ladders and shafts.
+- Each deck has its own identity: habitation, command/bridge, labs, hydroponics, engineering, reactor core, cargo, alien-held sections.
+- **Kid-only crawlspaces:** their size is an advantage (shortcuts, flanking, hidden areas).
+- **Hidden things:** sealed vaults, crew stashes, personal logs, vents, areas reachable only by EVA on the hull.
+- **Fog-of-war map:** unexplored areas stay dark until visited or revealed by the AI's deck mapping.
+- **Metroidvania gating:** the opening blast door locks the kids into a starting zone; opening the ship back up is the first major goal.
+
+---
+
+## Technical architecture (Godot)
+
+- **`GameState` autoload:** star clock, day/hour, power grid, vitals, resources, world flags.
+- **Event bus:** signal-based communication between systems.
+- **Data-driven content:** items, recipes, subsystems, events and AI tiers as custom `Resource`s.
+- **Section scenes:** each ship section is its own scene, loaded and unloaded as needed.
+- **Persistent section state:** doors, loot taken, damage, corpses/decals and alien population stored per section, so a section remembers what happened even months later.
+- **Save/load from day one:** essential with a persistent clock and world.
+
+---
+
+## Systems list
+
+Star Clock · Day/Hour Scheduler · Events & Blackouts · Two-Character Control · Companion AI · Power Grid · Vitals · Food Production · Crafting & Salvage · Inventory · Ship Map & Sections · Puzzles · Alien Ecology AI · Combat (+ gore) · Ship AI Tiers · Morale · Progression & Aging · Dialogue & Story · Save/Load
+
+## Open questions
+
+- Why did the aliens take Allie's parents specifically? Tied to their biochemistry work?
+- What was the ship researching, and is that why the aliens attacked?
+- What do the aliens want overall?
+- The ship's name, mission and destination ("home").
+- What does "getting home" look like as an ending? Multiple endings?
