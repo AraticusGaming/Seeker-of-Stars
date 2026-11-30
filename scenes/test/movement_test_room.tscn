@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/test_room.gd" id="1_room"]
+[ext_resource type="Script" path="res://scripts/world/crew_camera.gd" id="2_cam"]
+[ext_resource type="Script" path="res://scripts/ui/debug_hud.gd" id="3_hud"]
+
+[node name="MovementTestRoom" type="Node2D"]
+script = ExtResource("1_room")
+section_id = "test_room"
+
+[node name="Camera" type="Camera2D" parent="."]
+script = ExtResource("2_cam")
+
+[node name="DebugHUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")

@@ -6,7 +6,7 @@ Troy and Allie are trapped aboard a derelict ship after an alien attack, and the
 
 ## Status
 
-Pre-production. Core systems are in and tested; no art or playable scenes yet.
+Pre-production. Core systems are in and tested. A placeholder test room lets you move Troy and Allie around (press F5 in Godot).
 
 Built with **Godot 4.5**.
 
@@ -19,7 +19,18 @@ Built with **Godot 4.5**.
 
 ```
 godot --headless --path . res://tests/core_test.tscn
+godot --headless --path . res://tests/movement_test.tscn
 ```
+
+## Controls (test room)
+
+| Action | Keyboard | Gamepad |
+|---|---|---|
+| Move | WASD / arrows | Left stick |
+| Sprint | Shift | Left bumper |
+| Sneak | Ctrl or C | Right bumper |
+| Dodge | Space | B |
+| Swap Troy / Allie | Tab | Y |
 
 ## Rating
 
