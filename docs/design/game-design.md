@@ -1,10 +1,10 @@
 # Seeker of Stars — Game Design Document
 
-*Living document. Last updated: November 30, 2026 (brainstorm session 1).*
+*Living document. Last updated: November 30, 2026 (brainstorm session 2).*
 
 ## Premise
 
-A 2D pixel-art action survival RPG built in Godot. Troy and Allie, two teenagers, are trapped aboard a derelict research/colony vessel after an alien attack. The ship is being pulled into a nearby star. Their goal is to restore the ship, keep each other alive, and get home.
+A 2D pixel-art action survival RPG built in Godot. Troy and Allie, two teenagers, are trapped aboard a derelict peacekeeping vessel after an alien attack. The ship is being pulled into a nearby star. Their goal is to restore the ship, keep each other alive, and get home.
 
 ## Rating and tone
 
@@ -36,6 +36,50 @@ A 2D pixel-art action survival RPG built in Godot. Troy and Allie, two teenagers
 - **Troy's parents:** dead. Killed instantly in the power core explosion that disabled the ship. No goodbye. The game should make Troy walk through the place they died.
 - **Allie's parents:** captured by the aliens and taken to the nest. They don't survive, but they get a final conversation with Allie at the end. That conversation should give her something that changes the rest of the game (research findings, why they were taken, an alien weakness).
 - Most of the ship's population is dead.
+
+---
+
+## The ship's mission
+
+- A **peacekeeping / first-contact mission**: the ship was on its way to establish relations with a friendly alien species on their home planet.
+- On the way, it was ambushed by a hostile alien species. A peace mission ending in a massacre is the central irony of the story.
+- That gives the game **two alien species:**
+  - **The attackers:** hostile, some stranded aboard.
+  - **The friendly species:** the planet the crew was heading for. They're a possible rescue later in the game.
+
+## The aliens' goal
+
+- The stranded attackers want to **get home**. They intend to use the ship's comms to signal their own ship to come back for them.
+- They **took Allie's parents because of their command access**: the bridge and the command systems they need to send that signal.
+- Once her parents are gone, **Allie becomes their next key to the bridge.** She's a target, not just a survivor.
+
+## The comms dilemma (major story choice)
+
+A scarce part (or set of parts) can go one of two ways:
+
+- **Repair the comms tower:** gain communication, ship information, and the ability to signal the friendly planet or home. But the signal could also bring the enemy ship back.
+- **Disable the comms tower:** stop the aliens from ever calling for help. But lose vital ship information and the chance to call for rescue.
+
+Sending a signal **starts a race**: whichever ship arrives first, friendly or hostile, shapes the ending.
+- *Proposed:* a restored Ship AI can encrypt the signal, making it harder for the enemy to trace, so investing in the AI improves the odds.
+
+## Endings
+
+- **Multiple endings, kept within scope:** one main story path, a few big choices (like comms) that change the world along the way, and divergence concentrated in the final act.
+- **3–4 endings, each an epilogue** rather than a separate storyline, so most dialogue is shared.
+- Whether the kids are rescued, make it home, or die depends on how the player performs and chooses (comms decision, ship repairs, the star clock, the signal race).
+
+## Story structure and pacing
+
+- The story moves forward on **milestones, not dates**: acts are gated by what the player has done, so the variable clock doesn't break the story.
+- 730 in-game days doesn't mean 730 play sessions. Multi-day projects and time skips compress quiet stretches; a typical player might actively play around 200 days.
+- Calendar-based content (birthdays, the attack's anniversary, random events) fills the time between major beats.
+
+## Saving
+
+- **Stardew-style saves** at the start of each new day.
+- **Three rotating daily slots** (the last three mornings), so a player can back up from a bad decision without undoing the whole game.
+- **Optional Ironman mode:** a single save with no going back, for players who want every choice to stick.
 
 ---
 
@@ -160,7 +204,7 @@ Its damaged memory holds the attack logs. Restoring it reveals the story, includ
 - **Data-driven content:** items, recipes, subsystems, events and AI tiers as custom `Resource`s.
 - **Section scenes:** each ship section is its own scene, loaded and unloaded as needed.
 - **Persistent section state:** doors, loot taken, damage, corpses/decals and alien population stored per section, so a section remembers what happened even months later.
-- **Save/load from day one:** essential with a persistent clock and world.
+- **Save/load from day one:** essential with a persistent clock and world. To do: switch SaveManager from a single autosave slot to three rotating morning slots plus an Ironman option.
 
 ---
 
@@ -170,8 +214,8 @@ Star Clock · Day/Hour Scheduler · Events & Blackouts · Two-Character Control 
 
 ## Open questions
 
-- Why did the aliens take Allie's parents specifically? Tied to their biochemistry work?
-- What was the ship researching, and is that why the aliens attacked?
-- What do the aliens want overall?
-- The ship's name, mission and destination ("home").
-- What does "getting home" look like as an ending? Multiple endings?
+- Names: the ship, the friendly species and their planet, the hostile species.
+- Where is "home," and how far is it?
+- The 3–4 endings: what exactly is each one?
+- Why did the hostile species attack a peace mission? Were they trying to stop the first contact?
+- Can the kids ever talk to the stranded aliens, or are they purely hostile? (Earlier idea: one non-hostile outcast.)
