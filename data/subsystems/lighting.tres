@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SubsystemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/subsystem_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "lighting"
+display_name = "Lighting"
+draw = 1
+priority = 80
+description = "Lights in the restored sections. Darkness is where the aliens nest."

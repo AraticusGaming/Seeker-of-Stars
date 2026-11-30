@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="GameEventDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/game_event_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "ceiling_collapse"
+severity = 2
+min_day = 30
+weight = 0.3
+cooldown_days = 60
+journal_text = "Heat stress buckled a ceiling panel in the night. It came down on one of them."
+effects = {
+"blackout": {
+"character": "random",
+"days": [3, 10],
+"reason": "crushed by a falling ceiling panel"
+},
+"star_days": -1,
+"vitals": {
+"all": {
+"morale": -10
+}
+}
+}

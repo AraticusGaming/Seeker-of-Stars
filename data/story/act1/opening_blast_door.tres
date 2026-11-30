@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StoryBeat" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/story_beat.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "opening_blast_door"
+trigger = 1
+required_flags = PackedStringArray("opening.blast_door_closed")
+journal_text = "Allie forced the blast door shut. It crushed the creature dragging the boy, and it drained almost all the ship's stored power. Most of the ship is now on the other side."
+effects = {
+"flags": {
+"opening.locked_out": true
+},
+"power_reserve": -35
+}

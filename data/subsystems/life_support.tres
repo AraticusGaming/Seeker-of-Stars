@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SubsystemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/subsystem_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "life_support"
+display_name = "Life Support"
+draw = 3
+priority = 100
+description = "Oxygen scrubbers and heating. Without it, the air thins and the cold creeps in."

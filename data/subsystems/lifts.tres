@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SubsystemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/subsystem_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "lifts"
+display_name = "Lifts"
+draw = 2
+priority = 40
+description = "Elevators between decks. Without them it's ladders and shafts."

@@ -1,0 +1,40 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Seeker of Stars"
+config/description="A 2D pixel-art survival RPG aboard a derelict ship falling into a star."
+config/features=PackedStringArray("4.5")
+
+[autoload]
+
+EventBus="*res://scripts/autoload/event_bus.gd"
+GameState="*res://scripts/autoload/game_state.gd"
+Clock="*res://scripts/autoload/clock.gd"
+PowerGrid="*res://scripts/autoload/power_grid.gd"
+Supplies="*res://scripts/autoload/supplies.gd"
+Crew="*res://scripts/autoload/crew.gd"
+Story="*res://scripts/autoload/story.gd"
+EventDirector="*res://scripts/autoload/event_director.gd"
+SaveManager="*res://scripts/autoload/save_manager.gd"
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GameEventDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/game_event_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "supply_cache"
+severity = 0
+weight = 2.0
+cooldown_days = 7
+journal_text = "A shifting bulkhead overnight shook loose a crew locker. Inside: scrap and a sealed component case."
+effects = {
+"supplies": {
+"components": 1,
+"scrap": 6
+}
+}

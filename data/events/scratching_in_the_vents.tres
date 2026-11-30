@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="GameEventDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/game_event_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "scratching_in_the_vents"
+severity = 0
+weight = 1.5
+cooldown_days = 5
+journal_text = "Something moved in the vents above the quarters all night. Neither of them slept well."
+effects = {
+"vitals": {
+"all": {
+"energy": -15,
+"morale": -5
+}
+}
+}
