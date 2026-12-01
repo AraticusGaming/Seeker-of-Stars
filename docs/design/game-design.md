@@ -45,8 +45,8 @@ A 2D pixel-art action survival RPG built in Godot. Troy and Allie, two teenagers
 - A **peacekeeping / first-contact mission**: the ship was on its way to establish relations with a friendly alien species on their home planet.
 - On the way, it was ambushed by a hostile alien species. A peace mission ending in a massacre is the central irony of the story.
 - That gives the game **two alien species:**
-  - **The attackers:** hostile, some stranded aboard.
-  - **The friendly species:** the planet the crew was heading for. They're a possible rescue later in the game.
+  - **The Kalthari (the attackers):** hostile, some stranded aboard.
+  - **The Dulrudo (the "friendly" species):** the crew was heading to their planet. They're a possible rescue later in the game.
 
 ## The aliens' goal
 
@@ -56,9 +56,9 @@ A 2D pixel-art action survival RPG built in Godot. Troy and Allie, two teenagers
 
 ## The war (why a peace mission was attacked)
 
-- The two alien species are **at war with each other**. The humans didn't know: as a first contact, they never understood why the friendly species wanted an alliance so badly.
-- The hostile species attacked the *Seekin Soru* to **stop the treaty**, because an alliance between the humans and their enemy would leave them much worse off.
-- **Hidden truth:** the "friendly" species is really **using the humans** to recruit an ally for their war. The main story never confirms this. If the kids are rescued or make it home, it doesn't matter to their story.
+- The two alien species are **at war with each other**. The humans didn't know: as a first contact, they never understood why the Dulrudo wanted an alliance so badly.
+- The Kalthari attacked the *Seekin Soru* to **stop the treaty**, because an alliance between the humans and their enemy would leave them much worse off.
+- **Hidden truth:** the Dulrudo are really **using the humans** to recruit an ally for their war. The main story never confirms this. If the kids are rescued or make it home, it doesn't matter to their story.
 - *Proposed:* scatter a few hints (crew logs, recovered Ship AI fragments) for players who dig, and keep it as a possible sequel hook.
 
 ## The comms dilemma (major story choice)
@@ -234,7 +234,7 @@ Star Clock · Day/Hour Scheduler · Events & Blackouts · Two-Character Control 
 
 ## Open questions
 
-- Names: the friendly species and their planet, the hostile species.
+- Name of the Dulrudo home planet.
 - Where is "home," and how far is it?
 - The 3–4 endings: what exactly is each one?
 - Can the kids ever talk to the stranded aliens, or are they purely hostile? (Earlier idea: one non-hostile outcast.)
