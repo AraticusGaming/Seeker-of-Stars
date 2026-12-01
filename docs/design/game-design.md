@@ -95,8 +95,12 @@ Sending a signal **starts a race**: whichever ship arrives first, friendly or ho
 
 **How they survived:** when the attack began, the ship went into lockdown, sealing the kids in their habitation rooms. The core rupture sent a shockwave through the ship that knocked them unconscious.
 
-1. **Troy prologue (playable).** Troy works his way through the wrecked ship. Teaches movement, sneaking and the fact that aliens are far stronger than him. It ends in failure: an alien catches him, knocks him out and drags him away.
-2. **Allie wakes up.** Bruise on her head, locked in her quarters. Hacking tutorial to open her door. The ship is in very bad shape.
+1. **Troy prologue (playable).** Troy tries to get back to engineering to find his parents.
+   - The way into engineering is blocked: flames, or a door damaged beyond repair. Lesson: the ship fights you. (Payoff later: when he finally gets through, he finds where his parents died.)
+   - Forced to take another route, he hears shouting in an alien language, coming his way. Lesson: sneak.
+   - The player succeeds at sneaking a couple of times first.
+   - **The capture is scripted:** a dead end, or an alien dropping out of a vent just as he thinks he's safe. It should feel like the ship turning on him, not like the player failed. He's knocked out and dragged away.
+2. **Allie wakes up.** Bruise on her head, locked in her quarters. The ship is in very bad shape. Hacking tutorial: she has to remember console commands her mom and dad talked about, so the player learns the commands as she remembers them.
 3. **The console.** Allie reaches a ship console and spots the aliens dragging an unknown boy. She recognizes the location.
 4. **The blast door.** She forces a blast door shut, **crushing the alien** dragging Troy. This costs a significant amount of power, so the game starts in a power deficit.
 5. **The consequence.** The sealed door also locks both kids out of most of the ship. That gives a safe starting zone and the first major goal: reopening the ship, knowing every door you open lets the aliens back in.
@@ -123,12 +127,15 @@ The game's two halves are introduced through the two characters: muscle (Troy) a
 - **Blackouts:** injuries or events can knock a kid out for days or weeks. The world keeps going: vitals drop, the clock advances, systems degrade, aliens spread. If only one kid is down, the player controls the other one solo.
 
 ### Two-character control
-- Swap between Troy and Allie at any time, including mid-fight.
-- The kid you're not controlling uses companion AI: follow, wait, hold position or switch, fight.
-- Some puzzles need both kids.
+- **No free swapping and no companion following.** The kid you're not playing stays where they are, or is busy with an assigned task off-screen.
+- **Split objectives:** the kids separate to reach different places (e.g. Troy into the walls to fix wiring or pipes, Allie to a console to push the command that uses his fix). You play each path in turn, and the story continues once both are in position.
+- **Story beats force swaps** when the plot puts one kid in the spotlight.
+- **Daily focus choice:** each morning the player picks which kid to play that day; the other handles an assigned task off-screen (grow bay, repairs, crafting). Players can lean toward the kid they prefer.
+- Some puzzles need both kids, solved through split objectives.
 
 ### Combat (real-time, top-down, Zelda-like)
 - Desperate, not heroic. These are kids.
+- One kid fights at a time; no mid-fight swapping.
 - Improvised weapons: wrench, plasma cutter, arc welder, flare gun, Allie's chemical compounds.
 - Environmental kills: venting rooms, electrifying floor plates, slamming blast doors (each costs power).
 - A stamina bar for dodging and heavy swings.
@@ -183,6 +190,11 @@ Its damaged memory holds the attack logs. Restoring it reveals the story, includ
 ### Progression and aging
 - Skills, unlocks and learned schematics. The kids go from clumsy to competent.
 - They age visibly over two years: sprite updates at milestones, with birthdays tied to story beats.
+
+### Hacking (console commands)
+- Allie hacks by **typing commands into a console**.
+- Commands are a **vocabulary she builds up**: she starts with a few remembered from her parents, then learns more from manuals, crew notes and the Ship AI.
+- **Controller support:** a quick command picker as an alternative to typing.
 
 ### Puzzles
 - Circuit/power routing, pressure and airlock sequencing, terminal hacking, two-person puzzles.

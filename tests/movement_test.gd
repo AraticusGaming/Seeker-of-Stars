@@ -26,7 +26,7 @@ func _ready() -> void:
 	await _test_sprint_and_winded()
 	await _test_dodge()
 	await _test_walls()
-	await _test_swap_and_follow()
+	await _test_control_handoff()
 	await _test_tired_stamina()
 	await _test_blackout_freezes()
 
@@ -140,21 +140,27 @@ func _test_walls() -> void:
 	check(troy.global_position.y >= 16.0, "wall stops movement (y=%.0f)" % troy.global_position.y)
 
 
-func _test_swap_and_follow() -> void:
-	print("Swap & follow")
+func _test_control_handoff() -> void:
+	print("Control hand-off")
 	await _reset_troy()
 	check(troy.is_controlled() and not allie.is_controlled(), "Troy starts in control")
-	await _hold(["swap_character"], 2)
-	await _frames(2)
-	check(allie.is_controlled() and not troy.is_controlled(), "Tab swaps to Allie")
 	allie.global_position = Vector2(96, 96)
 	troy.global_position = Vector2(300, 96)
-	await _frames(240)
-	var gap := troy.global_position.distance_to(allie.global_position)
-	check(gap < 40.0, "Troy follows Allie as companion (gap %.0f)" % gap)
-	await _hold(["swap_character"], 2)
+	await _frames(5)
+	var allie_spot := allie.global_position
+	await _hold(["move_left"], 90)
+	check(allie.global_position.distance_to(allie_spot) < 1.0, "the other kid stays put (no following)")
+	check(not InputMap.has_action("swap_character"), "no free swap action in the game")
+	check(Crew.set_active("allie"), "the story can hand control to Allie")
 	await _frames(2)
-	check(troy.is_controlled(), "swap back to Troy")
+	check(allie.is_controlled() and not troy.is_controlled(), "Allie now takes input")
+	var troy_spot := troy.global_position
+	await _hold(["move_right"], 30)
+	check(troy.global_position.distance_to(troy_spot) < 1.0, "Troy stays put while Allie moves")
+	check(allie.global_position.x > allie_spot.x + 10.0, "Allie moves")
+	Crew.set_active("troy")
+	await _frames(2)
+	check(troy.is_controlled(), "control hands back to Troy")
 
 
 func _test_tired_stamina() -> void:

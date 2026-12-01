@@ -36,6 +36,13 @@ func _ready() -> void:
 	Clock.start()
 
 
+## Test-room only: F2 swaps kids so both can be tried out.
+## The real game has no free swap; story beats and split objectives call Crew.set_active().
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("debug_swap"):
+		Crew.switch_character()
+
+
 func _build() -> void:
 	var body := StaticBody2D.new()
 	body.name = "Walls"

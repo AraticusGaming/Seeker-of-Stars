@@ -3,7 +3,9 @@ extends CharacterBody2D
 ## Troy or Allie in the world: movement, sneaking, sprinting, dodging and stamina.
 ##
 ## Exactly one CrewMember is controlled by the player at a time (Crew.active()).
-## The other one follows as a companion. Press swap_character to switch.
+## The other one stays where they were left: there is no companion following and
+## no free swap key. Control changes only when the story or a split objective
+## calls Crew.set_active() (e.g. Troy in the wall, Allie at the console).
 ##
 ## Art is a placeholder rectangle drawn in code. When real sprites arrive, add an
 ## AnimatedSprite2D child, set `draw_placeholder = false`, and drive animations from
@@ -47,12 +49,6 @@ enum MoveState { IDLE, WALK, SNEAK, SPRINT, DODGE, DOWN }
 @export var noise_sprint: float = 128.0
 @export var noise_dodge: float = 80.0
 
-@export_group("Companion")
-## Stop following when this close to the controlled kid.
-@export var follow_distance: float = 22.0
-## Sprint to catch up when farther than this.
-@export var catch_up_distance: float = 110.0
-
 @export_group("Placeholder art")
 @export var draw_placeholder: bool = true
 @export var placeholder_color: Color = Color("4a7bd1")
@@ -64,8 +60,6 @@ var noise_radius: float = 0.0
 ## True during a dodge. Combat will skip damage while this is set.
 var is_invulnerable: bool = false
 var is_winded: bool = false
-
-static var _last_swap_frame: int = -1
 
 var _regen_timer: float = 0.0
 var _dodge_timer: float = 0.0
@@ -105,7 +99,8 @@ func _physics_process(delta: float) -> void:
 	elif is_controlled():
 		_process_player(delta)
 	else:
-		_process_companion(delta)
+		# Not controlled: stay put where the player left them.
+		_move(Vector2.ZERO, false, false, delta)
 
 	_process_stamina(delta)
 	move_and_slide()
@@ -114,13 +109,6 @@ func _physics_process(delta: float) -> void:
 # --- Player control ---
 
 func _process_player(delta: float) -> void:
-	# Both kids run this in the same frame, so remember when we swapped; otherwise
-	# the kid who just received control would see the same keypress and swap back.
-	if Input.is_action_just_pressed("swap_character") and _last_swap_frame != Engine.get_physics_frames():
-		_last_swap_frame = Engine.get_physics_frames()
-		if Crew.switch_character():
-			return
-
 	var input := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	if Input.is_action_just_pressed("dodge") and _try_dodge(input):
 		return
@@ -128,31 +116,6 @@ func _process_player(delta: float) -> void:
 	var sneaking := Input.is_action_pressed("sneak")
 	var sprinting := Input.is_action_pressed("sprint") and not sneaking and _can_sprint()
 	_move(input, sneaking, sprinting, delta)
-
-
-# --- Companion AI (simple follow; pathfinding comes with real levels) ---
-
-func _process_companion(delta: float) -> void:
-	var leader := _find_leader()
-	if leader == null:
-		_move(Vector2.ZERO, false, false, delta)
-		return
-	var to_leader := leader.global_position - global_position
-	var distance := to_leader.length()
-	if distance <= follow_distance:
-		_move(Vector2.ZERO, false, false, delta)
-		return
-	var sneaking := leader.move_state == MoveState.SNEAK
-	var sprinting := distance > catch_up_distance and not sneaking and _can_sprint()
-	_move(to_leader / distance, sneaking, sprinting, delta)
-
-
-func _find_leader() -> CrewMember:
-	for node in get_tree().get_nodes_in_group("crew"):
-		var member := node as CrewMember
-		if member and member != self and member.is_controlled():
-			return member
-	return null
 
 
 # --- Movement ---

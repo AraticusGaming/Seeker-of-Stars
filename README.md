@@ -30,7 +30,9 @@ godot --headless --path . res://tests/movement_test.tscn
 | Sprint | Shift | Left bumper |
 | Sneak | Ctrl or C | Right bumper |
 | Dodge | Space | B |
-| Swap Troy / Allie | Tab | Y |
+| Swap Troy / Allie (test room only) | F2 | — |
+
+In the real game there is no free swap: the story and split objectives decide who you're playing.
 
 ## Rating
 

@@ -23,7 +23,7 @@ func _ready() -> void:
 
 	var help := Label.new()
 	help.add_theme_font_size_override("font_size", 8)
-	help.text = "WASD move | Shift sprint | Ctrl/C sneak | Space dodge | Tab swap"
+	help.text = "WASD move | Shift sprint | Ctrl/C sneak | Space dodge | F2 debug swap"
 	help.modulate = Color(1, 1, 1, 0.6)
 	panel.add_child(help)
 
